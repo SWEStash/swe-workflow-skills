@@ -61,7 +61,7 @@ Group stories by priority using MoSCoW:
 
 For each must-have story, define acceptance criteria (use feature-planning's Given/When/Then format).
 
-Document constraints: performance requirements, accessibility requirements, platform support, backwards compatibility, regulatory compliance.
+Document constraints: performance requirements, accessibility requirements, platform support, backwards compatibility, regulatory compliance — and the constraints particular to this feature, which a generic list misses (for example the URLs or routes it fixes, or a content workflow it depends on).
 
 ### Step 5: Include Design Context
 

@@ -27,7 +27,7 @@ Before writing any tests, understand what you're working with:
 - **What code needs testing?** A single function, a module, or a whole layer?
 - **What does the code do?** Read it and identify the behaviors (inputs → outputs, side effects, state changes)
 - **What's the risk profile?** Business-critical logic, data transformations, auth/security, and integrations deserve tests first. Glue code and configuration deserve tests last.
-- **What test infrastructure exists?** Test runner, assertion library, mocking framework, fixtures, CI pipeline?
+- **What test infrastructure exists?** Test runner, assertion library, mocking framework, fixtures, CI pipeline? Check before you choose: look for the runner config and test scripts when you can read the project; when you can't, ask about them at the top of the reply, before the tests, and name the setup you assume until they answer.
 - **What's the dependency situation?** Does the code have hard dependencies that make it difficult to test in isolation?
 
 If there's no test infrastructure at all, start with Step 2. Otherwise, skip to Step 3.
@@ -46,6 +46,10 @@ See [references/test-infrastructure.md](references/test-infrastructure.md) for f
 These four are choices to *state*, not questions to ask back. Pick the stack's conventional
 answer, note it in a line, and keep going to Step 3 in the same response — infrastructure
 decisions are cheap for the user to correct and expensive to wait for.
+
+When the codebase has no tests at all, write the first ones against its pure utility
+functions — no database, no fixtures — as the easiest wins that prove the runner, CI and
+helpers work. Then go down the risk ranking from Step 1.
 
 ### Step 3: Map Behaviors to Test
 
