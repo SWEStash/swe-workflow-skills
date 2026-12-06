@@ -393,9 +393,12 @@ What the numbers show:
   - `test-suite-design eval:1`: Sonnet assumed a runner and never checked or asked
     what setup existed. **Fixed** in Step 1: look for the runner config when the
     project is readable, otherwise ask at the top of the reply and name the assumed
-    setup (7/8 against 7/8). Haiku still misses this one assertion with the skill (the
-    case ties at 6/8): it follows Step 2's "choices to state, not questions to ask
-    back" instead.
+    setup (7/8 against 7/8). Haiku kept skipping the question because Step 2 called
+    infrastructure "choices to state, not questions to ask back"; Step 2 now says they
+    are "not a reason to wait" and keeps the one-line question for new suites (Haiku
+    7/8 against 5/8). A first wording that put the question at the top of every reply
+    cost `pressure:2`'s behavior map on Haiku, so the pruning section now asks for the
+    map in the reply itself, one line per test (#5 passed 5 of 5 rounds at k=5).
 
   Re-running every case of the three skills on Opus then exposed two gate assertions
   that `claude-opus-5-5` passes only about half the time on the old text too (the

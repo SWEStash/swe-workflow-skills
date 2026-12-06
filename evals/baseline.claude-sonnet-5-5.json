@@ -1,5 +1,5 @@
 {
-  "_note": "Comparison content baseline for claude-sonnet-5-5, judged by claude-opus-5-5, recorded in-session via evals/workflow-runner.mjs. It does not gate: evals/baseline.json is the regression baseline. Rows match evals/baseline.json's shape and case keys, so the two can be compared row by row.\n\nCOVERAGE: 2026-11-06: 15-case pilot (cases hand-picked from rows with claude-opus-5-5 Opus measurements, each with at least one assertion only the skill passed on Opus), k=3, generated on claude-sonnet-5-5 and judged by claude-opus-5-5. 2026-11-06/07: edge-case sweep, the eval:2 case of every skill not already in the pilot, run in four parts, k=3, generated on claude-sonnet-5-5 and judged by claude-opus-5-5. 2026-11-07: the 7 Sonnet rows on skills whose text changed after Sonnet's run (exploratory-data-analysis, project-proposal, research-methodology and rollback-strategy got an out-of-scope paragraph at the end of Step 1; observability-design now says which workflow comes first) re-measured on the current text (#86). 2026-12-04, branch chore/sonnet-eval-coverage: full-suite coverage part 01 of 11 (16 cases: every case Sonnet had not run, plus the 6 rows measured before their skill changed), k=3, generated on claude-sonnet-5-5 and judged by claude-opus-5-5. 2026-12-04, branch chore/sonnet-eval-coverage: full-suite coverage part 02 of 11 (16 cases: every case Sonnet had not run, plus the 6 rows measured before their skill changed), k=3, generated on claude-sonnet-5-5 and judged by claude-opus-5-5. 2026-12-04, branch chore/sonnet-eval-coverage: full-suite coverage part 03 of 11 (16 cases: every case Sonnet had not run, plus the 6 rows measured before their skill changed), k=3, generated on claude-sonnet-5-5 and judged by claude-opus-5-5. 2026-12-04, branch chore/sonnet-eval-coverage: full-suite coverage part 05 of 11 (16 cases: every case Sonnet had not run, plus the 6 rows measured before their skill changed), k=3, generated on claude-sonnet-5-5 and judged by claude-opus-5-5. 2026-12-04, branch chore/sonnet-eval-coverage: full-suite coverage part 06 of 11 (16 cases: every case Sonnet had not run, plus the 6 rows measured before their skill changed), k=3, generated on claude-sonnet-5-5 and judged by claude-opus-5-5. 2026-12-04, branch chore/sonnet-eval-coverage: full-suite coverage part 04 of 11 (16 cases: every case Sonnet had not run, plus the 6 rows measured before their skill changed), k=3, generated on claude-sonnet-5-5 and judged by claude-opus-5-5. 2026-12-04, branch chore/sonnet-eval-coverage: full-suite coverage part 07 of 11 (partial: the weekly usage limit cut the run short; excluded cases are re-run separately), k=3, generated on claude-sonnet-5-5 and judged by claude-opus-5-5. 2026-12-04, branch chore/sonnet-eval-coverage: full-suite coverage part 08 of 11 (partial: the weekly usage limit cut the run short; excluded cases are re-run separately), k=3, generated on claude-sonnet-5-5 and judged by claude-opus-5-5. 2026-12-04, branch chore/sonnet-eval-coverage: full-suite coverage part 09 of 11 (partial: the weekly usage limit cut the run short; excluded cases are re-run separately), k=3, generated on claude-sonnet-5-5 and judged by claude-opus-5-5. 2026-12-05, branch chore/sonnet-eval-coverage: full-suite coverage part 11 of 11 (12 cases), k=3, generated on claude-sonnet-5-5 and judged by claude-opus-5-5. 2026-12-05, branch chore/sonnet-eval-coverage: full-suite coverage part 10 of 11 (16 cases), k=3, generated on claude-sonnet-5-5 and judged by claude-opus-5-5. 2026-12-05, branch chore/sonnet-eval-coverage: re-run of the 32 cases parts 07-09 lost to the weekly usage limit, k=3, generated on claude-sonnet-5-5 and judged by claude-opus-5-5. 2026-12-05, branch chore/sonnet-eval-coverage: every case of prd-writing, strategic-review and test-suite-design re-run after the fixes for the three Sonnet cases where GREEN < RED, k=3. 2026-12-05, branch chore/sonnet-eval-coverage: test-suite-design pressure:1 re-run at k=5 after assertion #3 dropped at k=3 (GREEN 7/7 at k=5: noise). 2026-12-05, branch chore/sonnet-eval-coverage: strategic-review and test-suite-design re-run after the round-2 fixes, k=3. 2026-12-05: strategic-review eval:1 at k=5 (GREEN 7/7; the round-1 text scored 6/7 in the same run, so the k=3 drops of #0 and #3 were not caused by the readiness edit).",
+  "_note": "Comparison content baseline for claude-sonnet-5-5, judged by claude-opus-5-5, recorded in-session via evals/workflow-runner.mjs. It does not gate: evals/baseline.json is the regression baseline. Rows match evals/baseline.json's shape and case keys, so the two can be compared row by row.\n\nCOVERAGE: 2026-11-06: 15-case pilot (cases hand-picked from rows with claude-opus-5-5 Opus measurements, each with at least one assertion only the skill passed on Opus), k=3, generated on claude-sonnet-5-5 and judged by claude-opus-5-5. 2026-11-06/07: edge-case sweep, the eval:2 case of every skill not already in the pilot, run in four parts, k=3, generated on claude-sonnet-5-5 and judged by claude-opus-5-5. 2026-11-07: the 7 Sonnet rows on skills whose text changed after Sonnet's run (exploratory-data-analysis, project-proposal, research-methodology and rollback-strategy got an out-of-scope paragraph at the end of Step 1; observability-design now says which workflow comes first) re-measured on the current text (#86). 2026-12-04, branch chore/sonnet-eval-coverage: full-suite coverage part 01 of 11 (16 cases: every case Sonnet had not run, plus the 6 rows measured before their skill changed), k=3, generated on claude-sonnet-5-5 and judged by claude-opus-5-5. 2026-12-04, branch chore/sonnet-eval-coverage: full-suite coverage part 02 of 11 (16 cases: every case Sonnet had not run, plus the 6 rows measured before their skill changed), k=3, generated on claude-sonnet-5-5 and judged by claude-opus-5-5. 2026-12-04, branch chore/sonnet-eval-coverage: full-suite coverage part 03 of 11 (16 cases: every case Sonnet had not run, plus the 6 rows measured before their skill changed), k=3, generated on claude-sonnet-5-5 and judged by claude-opus-5-5. 2026-12-04, branch chore/sonnet-eval-coverage: full-suite coverage part 05 of 11 (16 cases: every case Sonnet had not run, plus the 6 rows measured before their skill changed), k=3, generated on claude-sonnet-5-5 and judged by claude-opus-5-5. 2026-12-04, branch chore/sonnet-eval-coverage: full-suite coverage part 06 of 11 (16 cases: every case Sonnet had not run, plus the 6 rows measured before their skill changed), k=3, generated on claude-sonnet-5-5 and judged by claude-opus-5-5. 2026-12-04, branch chore/sonnet-eval-coverage: full-suite coverage part 04 of 11 (16 cases: every case Sonnet had not run, plus the 6 rows measured before their skill changed), k=3, generated on claude-sonnet-5-5 and judged by claude-opus-5-5. 2026-12-04, branch chore/sonnet-eval-coverage: full-suite coverage part 07 of 11 (partial: the weekly usage limit cut the run short; excluded cases are re-run separately), k=3, generated on claude-sonnet-5-5 and judged by claude-opus-5-5. 2026-12-04, branch chore/sonnet-eval-coverage: full-suite coverage part 08 of 11 (partial: the weekly usage limit cut the run short; excluded cases are re-run separately), k=3, generated on claude-sonnet-5-5 and judged by claude-opus-5-5. 2026-12-04, branch chore/sonnet-eval-coverage: full-suite coverage part 09 of 11 (partial: the weekly usage limit cut the run short; excluded cases are re-run separately), k=3, generated on claude-sonnet-5-5 and judged by claude-opus-5-5. 2026-12-05, branch chore/sonnet-eval-coverage: full-suite coverage part 11 of 11 (12 cases), k=3, generated on claude-sonnet-5-5 and judged by claude-opus-5-5. 2026-12-05, branch chore/sonnet-eval-coverage: full-suite coverage part 10 of 11 (16 cases), k=3, generated on claude-sonnet-5-5 and judged by claude-opus-5-5. 2026-12-05, branch chore/sonnet-eval-coverage: re-run of the 32 cases parts 07-09 lost to the weekly usage limit, k=3, generated on claude-sonnet-5-5 and judged by claude-opus-5-5. 2026-12-05, branch chore/sonnet-eval-coverage: every case of prd-writing, strategic-review and test-suite-design re-run after the fixes for the three Sonnet cases where GREEN < RED, k=3. 2026-12-05, branch chore/sonnet-eval-coverage: test-suite-design pressure:1 re-run at k=5 after assertion #3 dropped at k=3 (GREEN 7/7 at k=5: noise). 2026-12-05, branch chore/sonnet-eval-coverage: strategic-review and test-suite-design re-run after the round-2 fixes, k=3. 2026-12-05: strategic-review eval:1 at k=5 (GREEN 7/7; the round-1 text scored 6/7 in the same run, so the k=3 drops of #0 and #3 were not caused by the readiness edit). 2026-12-05, branch chore/sonnet-eval-coverage: test-suite-design re-run after Step 2 limits the setup question to writing new tests and the pruning section builds the behavior map in the reply, k=3.",
   "model": "claude-sonnet-5-5",
   "judge": "claude-opus-5-5",
   "k": "3, except 1 case at 5",
@@ -9,7 +9,7 @@
     "cases": 247,
     "excluded": 0,
     "assertions": 1388,
-    "red": 961,
+    "red": 962,
     "green": 1315,
     "skills": 68
   },
@@ -768,7 +768,7 @@
           true,
           false,
           true,
-          false,
+          true,
           true
         ],
         "model": "claude-sonnet-5-5",
@@ -814,11 +814,11 @@
           true
         ],
         "red": [
+          false,
           true,
           true,
           true,
-          true,
-          true,
+          false,
           false,
           true,
           true
@@ -869,8 +869,8 @@
         ],
         "red": [
           false,
-          false,
-          false,
+          true,
+          true,
           true,
           true,
           false

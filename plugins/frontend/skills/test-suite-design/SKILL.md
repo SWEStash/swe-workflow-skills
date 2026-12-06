@@ -43,9 +43,11 @@ Establish the foundation before writing individual tests:
 
 See [references/test-infrastructure.md](references/test-infrastructure.md) for framework-specific setup patterns.
 
-These four are choices to *state*, not questions to ask back. Pick the stack's conventional
+These four are choices to *state*, not a reason to wait. Pick the stack's conventional
 answer, note it in a line, and keep going to Step 3 in the same response — infrastructure
-decisions are cheap for the user to correct and expensive to wait for.
+decisions are cheap for the user to correct and expensive to wait for. When you are writing
+new tests and couldn't check the project, stating them does not replace Step 1's question:
+ask what setup already exists, in one line at the top of the reply.
 
 When the codebase has no tests at all, write the first ones against its pure utility
 functions — no database, no fixtures — as the easiest wins that prove the runner, CI and
@@ -177,7 +179,7 @@ scaffold or `_make_x` builder copy-pasted into 5–19 test files because there's
 a consolidation candidate — extract the shared fixture (Step 2), then have each file use
 it. Left alone, the copies drift and a setup change becomes an N-file edit.
 
-The discipline: map the behaviors first (Step 3), then remove one test at a time, verifying after each removal that every behavior in the map is still covered by a remaining test. That coverage check *is* the proof the test was redundant — without it, "obviously redundant" is a guess. When reviewing a diff rather than a suite, the trivial-assert and mock-testing patterns also appear as test-integrity items in `code-reviewing`'s checklist.
+The discipline: map the behaviors first (Step 3), then remove one test at a time, verifying after each removal that every behavior in the map is still covered by a remaining test. That coverage check *is* the proof the test was redundant — without it, "obviously redundant" is a guess. **Build the map in the reply itself**, before recommending any cut or rewrite: one line per test naming the behavior it covers. Telling the user to map the behaviors is not the same as mapping them. When reviewing a diff rather than a suite, the trivial-assert and mock-testing patterns also appear as test-integrity items in `code-reviewing`'s checklist.
 
 ## Cross-Skill References
 
