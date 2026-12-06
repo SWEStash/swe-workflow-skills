@@ -12,6 +12,13 @@ description, not here. Sections dated before 0.7.0 carry hand-written prose from
 file was curated manually.
 
 
+## [0.12.2](https://github.com/SWEStash/swe-workflow-skills/compare/v0.12.1...v0.12.2) (2026-12-06)
+
+
+### Fixed
+
+* close the cases where Sonnet scored lower with the skill ([#108](https://github.com/SWEStash/swe-workflow-skills/issues/108)) ([c3af9bb](https://github.com/SWEStash/swe-workflow-skills/commit/c3af9bbcbc334475ca1d8741bbf535b471052eaa))
+
 ## [0.12.1](https://github.com/SWEStash/swe-workflow-skills/compare/v0.12.0...v0.12.1) (2026-11-11)
 
 
