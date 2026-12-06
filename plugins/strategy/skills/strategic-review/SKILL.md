@@ -41,7 +41,9 @@ question they have to go away and answer.
 
 **Then name the strategic question in a sentence or two, if there is one.** "Every
 competitor already claims fast, so that word cannot differentiate you" is this
-skill's real contribution to a copy question, and it belongs in the answer.
+skill's real contribution to a copy question, and it belongs in the answer. Say plainly
+what the copy cannot do: words express a position, they cannot choose one, so the draft
+holds only while the assumption under it does.
 
 **What does not belong is the apparatus.** No market scan, no thesis statement, no
 strategic forks table, no discovery-data request, no "give me your win/loss notes
@@ -51,8 +53,9 @@ what it would cover and what it needs, and let them choose. Steps 1-5 describe t
 review and begin only once it has been asked for.
 
 Exit condition, said in the reply itself: *"Here are the tagline and the three
-bullets. The underlying question is that 'fast' is table stakes in your category —
-I can run the full positioning review on that if you want it."*
+bullets. The underlying question is that 'fast' is table stakes in your category, and
+no tagline can decide what you are better at — I can run the full positioning review on
+that if you want it."*
 
 ## Ground rule: a thesis is a claim, not a fact
 
@@ -124,7 +127,11 @@ Integrate the above into a decision instrument:
   reposition / pivot), each with its trade-offs, then **name a recommended path and
   why**. Configurable: if the user wants options only or a hard go/no-go, honor that —
   default is options + a recommendation.
-- **A readiness picture** mapped to the project's own gates, if it has them.
+- **A readiness picture** mapped to the project's own gates, if it has them. This
+  covers strategic readiness only. Execution readiness — whether the roadmap is being
+  met, how mature the implementation is, what evidence shows it works — is
+  `project-review`'s: say so in the summary and recommend running it, rather than
+  judging those gates yourself.
 
 **Write the full review to a file** — default a gitignored path (e.g.
 `.local/strategic-review-<date>.md`) — and state its path in your final summary.

@@ -51,6 +51,7 @@ Enough for a designer to start, not a pixel-perfect spec.]
 - **Compatibility**: [e.g., Support latest 2 versions of Chrome, Firefox, Safari]
 - **Accessibility**: [e.g., WCAG 2.1 AA compliance]
 - **Regulatory**: [e.g., GDPR data handling requirements]
+- **Feature-specific**: [Constraints this feature brings that the rows above miss, e.g. URLs or routes that links and search engines depend on, or a content or data workflow another team owns. Put them here even if a requirement or open question also covers them.]
 
 ## Success Metrics
 

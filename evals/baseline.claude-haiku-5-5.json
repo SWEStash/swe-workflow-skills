@@ -1,16 +1,16 @@
 {
-  "_note": "Comparison content baseline for claude-haiku-5-5, judged by claude-opus-5-5, recorded in-session via evals/workflow-runner.mjs. It does not gate: evals/baseline.json is the regression baseline. Rows match evals/baseline.json's shape and case keys, so the two can be compared row by row.\n\nCOVERAGE: 2026-11-06: 15-case pilot (cases hand-picked from rows with claude-opus-5-5 Opus measurements, each with at least one assertion only the skill passed on Opus), k=3, generated on claude-haiku-5-5 and judged by claude-opus-5-5. project-review eval:1 left out: it scored 0 in both arms because the model declined to review repos it could not read, and the merge refuses all-false rows. 2026-11-06/07: edge-case sweep, the eval:2 case of every skill not already in the pilot, run in four parts, k=3, generated on claude-haiku-5-5 and judged by claude-opus-5-5. 2026-11-07: rest of the suite (every pressure test, eval:3 and eval:1 case not yet recorded), run in eleven parts, k=3, generated on claude-haiku-5-5 and judged by claude-opus-5-5. Excluded: project-documentation eval:3 (0/6 in both arms because the fixture asks for git history no arm can read) and project-review eval:1 again (the fixture asks for a review of repos no arm can read, so every reply declines). 2026-11-07: re-measured exploratory-data-analysis, project-proposal, research-methodology and rollback-strategy after adding an out-of-scope paragraph to each, k=3, generated on claude-haiku-5-5 and judged by claude-opus-5-5. 2026-11-07: re-measured observability-design and project-proposal after the same edits, k=3, generated on claude-haiku-5-5 and judged by claude-opus-5-5. 2026-11-07, branch fix/writing-skills-step1-placement: writing-skills 3 cases re-run after the Step 1 placement text was aligned with AUTHORING (#91). 2026-11-08: the 7 Haiku cases scoring GREEN < RED at k=3 re-run at k=5 (#87). Four tie at k=5 (noise); security-audit eval:2, api-design eval:2 and project-review eval:2 stay GREEN < RED. 2026-11-08: security-audit, all 4 cases at k=5 after Step 2 gained a severity rubric (#98). eval:2 goes from GREEN 3/9 < RED 4/9 to 8/9 vs 5/9. 2026-11-10: api-design, all 3 cases at k=5 after Step 1 named the operations a request needs to be safe and Step 4 kept 403 in the mapping (#99). eval:2 goes from GREEN 5/7 < RED 7/7 to 7/7 vs 7/7. 2026-11-10: api-design re-run at k=5 after Step 5 said where the API/data-modeling line falls (#99). eval:3 goes from a 3/5 tie to 5/5 vs 3/5. 2026-11-11, branch fix/security-audit-medium-code: security-audit Remediation asks for code at every severity when code is given (#101), 4 cases k=5. #90: eval prompts carry their material #90: eval prompts carry their material; project-review lists claims first, hands market to strategic-review",
+  "_note": "Comparison content baseline for claude-haiku-5-5, judged by claude-opus-5-5, recorded in-session via evals/workflow-runner.mjs. It does not gate: evals/baseline.json is the regression baseline. Rows match evals/baseline.json's shape and case keys, so the two can be compared row by row.\n\nCOVERAGE: 2026-11-06: 15-case pilot (cases hand-picked from rows with claude-opus-5-5 Opus measurements, each with at least one assertion only the skill passed on Opus), k=3, generated on claude-haiku-5-5 and judged by claude-opus-5-5. project-review eval:1 left out: it scored 0 in both arms because the model declined to review repos it could not read, and the merge refuses all-false rows. 2026-11-06/07: edge-case sweep, the eval:2 case of every skill not already in the pilot, run in four parts, k=3, generated on claude-haiku-5-5 and judged by claude-opus-5-5. 2026-11-07: rest of the suite (every pressure test, eval:3 and eval:1 case not yet recorded), run in eleven parts, k=3, generated on claude-haiku-5-5 and judged by claude-opus-5-5. Excluded: project-documentation eval:3 (0/6 in both arms because the fixture asks for git history no arm can read) and project-review eval:1 again (the fixture asks for a review of repos no arm can read, so every reply declines). 2026-11-07: re-measured exploratory-data-analysis, project-proposal, research-methodology and rollback-strategy after adding an out-of-scope paragraph to each, k=3, generated on claude-haiku-5-5 and judged by claude-opus-5-5. 2026-11-07: re-measured observability-design and project-proposal after the same edits, k=3, generated on claude-haiku-5-5 and judged by claude-opus-5-5. 2026-11-07, branch fix/writing-skills-step1-placement: writing-skills 3 cases re-run after the Step 1 placement text was aligned with AUTHORING (#91). 2026-11-08: the 7 Haiku cases scoring GREEN < RED at k=3 re-run at k=5 (#87). Four tie at k=5 (noise); security-audit eval:2, api-design eval:2 and project-review eval:2 stay GREEN < RED. 2026-11-08: security-audit, all 4 cases at k=5 after Step 2 gained a severity rubric (#98). eval:2 goes from GREEN 3/9 < RED 4/9 to 8/9 vs 5/9. 2026-11-10: api-design, all 3 cases at k=5 after Step 1 named the operations a request needs to be safe and Step 4 kept 403 in the mapping (#99). eval:2 goes from GREEN 5/7 < RED 7/7 to 7/7 vs 7/7. 2026-11-10: api-design re-run at k=5 after Step 5 said where the API/data-modeling line falls (#99). eval:3 goes from a 3/5 tie to 5/5 vs 3/5. 2026-11-11, branch fix/security-audit-medium-code: security-audit Remediation asks for code at every severity when code is given (#101), 4 cases k=5. #90: eval prompts carry their material #90: eval prompts carry their material; project-review lists claims first, hands market to strategic-review 2026-12-05, branch chore/sonnet-eval-coverage: every case of prd-writing, strategic-review and test-suite-design re-run after the fixes for three Sonnet GREEN < RED cases, k=3. Three RED rounds answered the relayed launch message and were dropped; those rows are replaced by the k=5 re-run that follows. 2026-12-05, branch chore/sonnet-eval-coverage: k=5 re-run of the three assertions that dropped at k=3 (all recovered: noise) plus the two rows left at k=2; prd-writing eval:3 RED voted 4 rounds (one judge placeholder dropped). 2026-12-05, branch chore/sonnet-eval-coverage: strategic-review and test-suite-design re-run after the round-2 fixes, k=3. 2026-12-05: test-suite-design pressure:1 at k=5 (GREEN 7/7; the HEAD text scored 6/7 in the same run, so the k=3 drop of #3 was not caused by the edits). 2026-12-05, branch chore/sonnet-eval-coverage: test-suite-design re-run after Step 2 limits the setup question to writing new tests and the pruning section builds the behavior map in the reply, k=3. 2026-12-05: test-suite-design pressure:2 at k=5 (GREEN 6/6; #5 passed 5 of 5 rounds). 2026-12-05: test-suite-design pressure:1 at k=5 (GREEN 7/7 over 5 rounds; RED kept 2 rounds after 3 answered the relayed launch message).",
   "model": "claude-haiku-5-5",
   "judge": "claude-opus-5-5",
-  "k": "3, except 15 cases at 5",
+  "k": "3, except 16 cases at 5 and 1 case at 2 and 1 case at 4",
   "runner": "workflow-runner.mjs",
   "option": "A",
   "summary": {
     "cases": 247,
     "excluded": 0,
     "assertions": 1388,
-    "red": 866,
-    "green": 1242,
+    "red": 865,
+    "green": 1249,
     "skills": 68
   },
   "skills": {
@@ -774,15 +774,15 @@
         ],
         "model": "claude-haiku-5-5",
         "judge": "claude-opus-5-5",
-        "k": 3,
+        "k": 2,
         "runner": "workflow-runner.mjs",
-        "listing": "176eba4e10d0"
+        "listing": "a77ab115c42b"
       },
       "eval:2": {
         "green": [
           true,
           true,
-          false,
+          true,
           true,
           true,
           true,
@@ -793,7 +793,7 @@
           true,
           true,
           true,
-          true,
+          false,
           false,
           true
         ],
@@ -801,7 +801,7 @@
         "judge": "claude-opus-5-5",
         "k": 3,
         "runner": "workflow-runner.mjs",
-        "listing": "af3b3307dd57"
+        "listing": "a77ab115c42b"
       },
       "pressure:2": {
         "green": [
@@ -810,21 +810,21 @@
           true,
           true,
           true,
-          false
+          true
         ],
         "red": [
           false,
           false,
-          false,
+          true,
           true,
           true,
           false
         ],
         "model": "claude-haiku-5-5",
         "judge": "claude-opus-5-5",
-        "k": 3,
+        "k": 5,
         "runner": "workflow-runner.mjs",
-        "listing": "af3b3307dd57"
+        "listing": "a77ab115c42b"
       },
       "eval:3": {
         "green": [
@@ -853,11 +853,11 @@
         "judge": "claude-opus-5-5",
         "k": 3,
         "runner": "workflow-runner.mjs",
-        "listing": "af3b3307dd57"
+        "listing": "a77ab115c42b"
       },
       "eval:1": {
         "green": [
-          false,
+          true,
           true,
           true,
           true,
@@ -871,16 +871,16 @@
           true,
           true,
           true,
-          true,
+          false,
           false,
           true,
           true
         ],
         "model": "claude-haiku-5-5",
         "judge": "claude-opus-5-5",
-        "k": 5,
+        "k": 3,
         "runner": "workflow-runner.mjs",
-        "listing": "fe685001e639"
+        "listing": "a77ab115c42b"
       }
     },
     "verification-before-completion": {
@@ -4176,7 +4176,7 @@
         "red": [
           true,
           true,
-          true,
+          false,
           true,
           true,
           true,
@@ -4186,7 +4186,7 @@
         "judge": "claude-opus-5-5",
         "k": 3,
         "runner": "workflow-runner.mjs",
-        "listing": "af3b3307dd57"
+        "listing": "a77ab115c42b"
       },
       "eval:3": {
         "green": [
@@ -4201,15 +4201,15 @@
           false,
           false,
           false,
-          true,
+          false,
           false,
           true
         ],
         "model": "claude-haiku-5-5",
         "judge": "claude-opus-5-5",
-        "k": 3,
+        "k": 4,
         "runner": "workflow-runner.mjs",
-        "listing": "af3b3307dd57"
+        "listing": "a77ab115c42b"
       },
       "eval:1": {
         "green": [
@@ -4232,9 +4232,9 @@
         ],
         "model": "claude-haiku-5-5",
         "judge": "claude-opus-5-5",
-        "k": 3,
+        "k": 5,
         "runner": "workflow-runner.mjs",
-        "listing": "af3b3307dd57"
+        "listing": "a77ab115c42b"
       }
     },
     "project-documentation": {
@@ -5042,7 +5042,7 @@
     "strategic-review": {
       "eval:2": {
         "green": [
-          false,
+          true,
           true,
           true,
           true,
@@ -5061,7 +5061,7 @@
         "judge": "claude-opus-5-5",
         "k": 3,
         "runner": "workflow-runner.mjs",
-        "listing": "af3b3307dd57"
+        "listing": "a77ab115c42b"
       },
       "eval:3": {
         "green": [
@@ -5069,30 +5069,30 @@
           true,
           true,
           true,
-          false
+          true
         ],
         "red": [
           false,
-          false,
           true,
           true,
-          false
+          true,
+          true
         ],
         "model": "claude-haiku-5-5",
         "judge": "claude-opus-5-5",
         "k": 3,
         "runner": "workflow-runner.mjs",
-        "listing": "af3b3307dd57"
+        "listing": "a77ab115c42b"
       },
       "eval:1": {
         "green": [
           true,
           true,
           true,
-          false,
           true,
           true,
-          false
+          true,
+          true
         ],
         "red": [
           false,
@@ -5107,7 +5107,7 @@
         "judge": "claude-opus-5-5",
         "k": 3,
         "runner": "workflow-runner.mjs",
-        "listing": "af3b3307dd57"
+        "listing": "a77ab115c42b"
       }
     },
     "subagent-orchestration": {

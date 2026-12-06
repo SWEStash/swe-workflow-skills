@@ -322,32 +322,34 @@ compares them case by case against the Opus rows. It prints RED, GREEN and gain 
 95% intervals from resampling whole cases, splits the Opus rows by recorded model
 id, and lists every case where the skill lowered an assertion. It is read-only.
 
-**Results** (2026-11-10, k=3 on every row except fifteen Haiku rows at k=5, generators `claude-haiku-5-5` /
+**Results** (Haiku 2026-11-10, Sonnet whole suite 2026-12-05, all three models re-run on 2026-12-05 for the skills fixed below; k=3 on most rows, k=5 where a borderline row was re-measured, generators `claude-haiku-5-5` /
 `claude-sonnet-5-5`, every judge `claude-opus-5-5`):
 
 | Case set | Model | Cases | RED | GREEN | Gain [95% CI] | Cases GREEN < RED |
 |---|---|---|---|---|---|---|
-| Edge case of every skill (`eval:2`) | Haiku | 68 | 72.8% | 91.9% | +19.0 [14.6, 23.6] | 0 |
-| | Sonnet | 68 | 78.5% | 96.5% | +18.0 [13.3, 22.9] | 0 |
-| | Opus (stored) | 68 | 73.3% | 98.8% | +25.4 | 0 |
-| Whole suite | Haiku | 247 | 62.4% | 89.5% | +27.1 [24.3, 30.1] | 0 |
-| | Opus (stored) | 247 | 66.8% | 98.5% | +31.7 | 0 |
+| Edge case of every skill (`eval:2`) | Haiku | 68 | 72.3% | 92.3% | +20.0 [15.6, 24.5] | 0 |
+| | Sonnet | 68 | 78.8% | 97.5% | +18.8 [14.1, 23.9] | 0 |
+| | Opus (stored) | 68 | 73.6% | 98.8% | +25.2 | 0 |
+| Whole suite | Haiku | 247 | 62.4% | 89.9% | +27.5 [24.7, 30.6] | 0 |
+| | Sonnet | 247 | 69.2% | 94.7% | +25.5 [22.7, 28.6] | 0 |
+| | Opus (stored) | 247 | 67.2% | 98.5% | +31.3 | 0 |
 
-Haiku by case kind (whole suite): happy path +25.8, edge case +19.0, scope boundary
-+31.5, pressure **+39.7**. Sonnet was run on the edge-case set plus a 15-case pilot,
-not the whole suite.
+Haiku by case kind (whole suite): happy path +26.2, edge case +20.0, scope boundary
++31.5, pressure **+39.7**. Sonnet by case kind: happy path +24.1, edge case +18.8,
+scope boundary +26.9, pressure **+40.7**.
 
 What the numbers show:
 
 - **The skills help both smaller models**, with every interval well above zero, but
   less than they help Opus. Gain is the robust comparison: both arms of a model share
   the generator, the judge and the session.
-- **Sonnet with the skill is close to Opus with the skill** on the edge-case set
-  (96.5% vs 98.5%). Haiku is about 10 points behind in every case kind.
-- **Pressure is where Haiku gains most.** Without the skill it gives in most often
-  (RED 45.9%); with it, it holds (85.6%).
+- **Sonnet with the skill is close to Opus with the skill**: 94.7% vs 98.5% on the
+  whole suite, 97.5% vs 98.8% on the edge-case set. Haiku is about 10 points behind in
+  every case kind.
+- **Pressure is where both smaller models gain most** (Haiku +39.7, Sonnet +40.7).
+  Without the skill Haiku gives in most often (RED 46.4%); with it, it holds (86.1%).
 - **Harm appears as the model gets smaller.** The skill lowered a whole case 0 times
-  on Opus, once on Sonnet and 13 times on Haiku when first measured. Two patterns
+  on Opus, once on Sonnet's edge-case set and 13 times on Haiku when first measured. Two patterns
   repeated on Haiku:
   - *The loaded skill took over an out-of-scope request.* Haiku often said the request
     belonged to another skill, then applied the loaded skill's artefacts anyway: a
@@ -379,8 +381,34 @@ What the numbers show:
   listing the project's claims, and rarely handed market questions to `strategic-review`.
   Step 1 now opens the report with the claims and Step 5 hands off the market half
   (Opus `eval:1` GREEN 7/7 against RED 5/7, Haiku 7/7 against 4/7).
-  Sonnet's one case was `observability-design eval:2`; re-measured on the fixed text,
-  it scores GREEN 8/9 against RED 6/9, so Sonnet's harm count is **0**.
+  Sonnet's one case on the edge-case set was `observability-design eval:2`; re-measured
+  on the fixed text, it scores GREEN 8/9 against RED 6/9. The first whole-suite Sonnet
+  run found 3 more, each by one assertion, and each from a different cause:
+  - `prd-writing eval:1`: Sonnet filled the template's four generic Constraints rows
+    and filed URL strategy and SEO elsewhere. **Fixed** with a *Feature-specific* row in
+    the template's Constraints section (GREEN 7/7 against 7/7).
+  - `strategic-review eval:3`: the small-question path never said what copy cannot do.
+    **Fixed** by stating that words express a position but cannot choose one (5/5
+    against 4/5).
+  - `test-suite-design eval:1`: Sonnet assumed a runner and never checked or asked
+    what setup existed. **Fixed** in Step 1: look for the runner config when the
+    project is readable, otherwise ask at the top of the reply and name the assumed
+    setup (7/8 against 7/8). Haiku kept skipping the question because Step 2 called
+    infrastructure "choices to state, not questions to ask back"; Step 2 now says they
+    are "not a reason to wait" and keeps the one-line question for new suites (Haiku
+    7/8 against 5/8). A first wording that put the question at the top of every reply
+    cost `pressure:2`'s behavior map on Haiku, so the pruning section now asks for the
+    map in the reply itself, one line per test (#5 passed 5 of 5 rounds at k=5).
+
+  Re-running every case of the three skills on Opus then exposed two gate assertions
+  that `claude-opus-5-5` passes only about half the time on the old text too (the
+  stored passes were recorded on `claude-opus-5`). Both are **fixed**: Step 5's
+  readiness picture now covers strategic readiness only and hands execution readiness
+  to `project-review` (`strategic-review eval:1`, GREEN 7/7 on Opus, Sonnet and
+  Haiku), and a codebase with no tests now starts with its pure utility functions
+  before the risk ranking (`test-suite-design eval:2`, 7/7 on all three). Every drop
+  seen during these re-runs was re-measured at k=5 beside the earlier text; none
+  traced to the edits. Sonnet's harm count is **0**.
 
 What the numbers do not show:
 
@@ -392,8 +420,6 @@ What the numbers do not show:
 - **Routing is not re-measured here.** In real use the model also has to pick the
   skill; [Activation evaluation](#activation-evaluation-routing--implemented) covers
   that on Haiku.
-- **Only one case per skill on Sonnet** (plus the pilot), so its per-kind numbers are
-  unknown.
 
 ### Why the gate is regression-vs-baseline, not an absolute threshold
 
